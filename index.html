@@ -20,13 +20,15 @@ header{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 
 h1{font:600 clamp(32px,5vw,46px)/1.05 Fredoka,system-ui,sans-serif;margin:0 0 8px;color:var(--blue)}
 .how{margin:0;color:var(--soft);font-size:16px;max-width:66ch}
 .how b{color:var(--ink)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:900px;margin:16px auto 0;padding:0 max(4vw,14px)}
-.tabs button{border-radius:12px 12px 0 0;border-bottom:0;background:light-dark(#dfe8f1,#1f2d3b)}
-.tabs button[aria-selected=true]{background:var(--paper);font-weight:700;color:var(--blue)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:900px;margin:16px auto 12px;padding:0 max(4vw,14px)}
+.tabs .lbl{color:var(--soft);font-size:15px;margin-right:2px}
+.tabs button{min-width:44px;padding:0 12px;border-radius:22px;background:light-dark(#dfe8f1,#1f2d3b);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button.done::after{content:" ✓"}
 button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .sheet{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
-.paper{background:var(--paper);border-radius:0 14px 14px 14px;box-shadow:0 2px 8px light-dark(#0001,#0005);padding:18px 0 10px;position:relative}
+.paper{background:var(--paper);border-radius:14px;box-shadow:0 2px 8px light-dark(#0001,#0005);padding:18px 0 10px;position:relative}
 .paper h2{font:600 24px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 6px;padding-left:64px;padding-right:16px}
 .paper .intro{margin:0 0 8px;padding-left:64px;padding-right:16px;color:var(--soft);font-size:15px}
 .paper::before{content:"";position:absolute;left:48px;top:0;bottom:0;border-left:2px solid var(--margin)}
@@ -66,11 +68,7 @@ footer{max-width:900px;margin:0 auto;padding:16px max(4vw,14px) 80px;color:var(-
 <p class="how">Most lines have <b>one mistake</b>. <b>Tap the wrong word</b>, then <b>type the correct word</b> in the box. If a line is already correct, tap <b>✓</b>.<br>大部分句子有一個錯處：撳錯嘅字，再喺格仔寫正確答案；如果冇錯，撳 ✓。</p>
 </header>
 
-<nav class="tabs" role="tablist">
-<button type="button" role="tab" id="t0" aria-selected="true">Passage 1</button>
-<button type="button" role="tab" id="t1" aria-selected="false">Passage 2</button>
-<button type="button" role="tab" id="t2" aria-selected="false">Passage 3</button>
-</nav>
+<nav class="tabs" role="tablist" aria-label="Passages"><span class="lbl">Passage</span></nav>
 <section class="sheet"><div class="paper" id="paper"></div></section>
 
 <div class="bar"><div>
@@ -79,7 +77,7 @@ footer{max-width:900px;margin:0 auto;padding:16px max(4vw,14px) 80px;color:var(-
 <button type="button" id="reset">Try again</button>
 <span id="score"></span>
 </div></div>
-<footer>Mistake types: verb tenses, subject–verb agreement, plurals, pronouns, articles, prepositions, comparatives and spelling.</footer>
+<footer>8 passages · 80 lines. Mistake types: verb tenses, subject–verb agreement, plurals, pronouns, articles, prepositions, comparatives, adjectives and adverbs, and spelling.</footer>
 
 <script>
 {
@@ -120,6 +118,66 @@ const P=[
 {t:"We looked everywhere for him, but we could not find him.",why:"This line is correct."},
 {t:"Finally, Miss Chan found him hiding [between] the bookshelf.",a:["behind","under","on","in"],why:"'between' needs two things. Use behind / under the bookshelf."},
 {t:"Now we always check that the door of the cage [are] closed.",a:["is"],why:"'the door' is singular: is."}
+]},
+{title:"My Best Friend",intro:"Read Lily's description of her best friend.",lines:[
+{t:"My best friend [are] called Kelly.",a:["is"],why:"'My best friend' is singular: is."},
+{t:"She is ten years old and she [live] near my school.",a:["lives"],why:"'she' takes the -s form: lives."},
+{t:"Kelly has long black hair and big brown eyes.",why:"This line is correct."},
+{t:"She is [tall] than me, but I am older than her.",a:["taller"],why:"Comparing with 'than': taller."},
+{t:"We often go to the library together [in] Saturdays.",a:["on"],why:"Use 'on' for days: on Saturdays."},
+{t:"Kelly loves reading books about [animal].",a:["animals"],why:"Talking about animals in general: plural."},
+{t:"Her favourite animal is [a] elephant.",a:["an"],why:"'elephant' starts with a vowel sound: an elephant."},
+{t:"She wants to [became] a vet when she grows up.",a:["become"],why:"'wants to' + base verb: become."},
+{t:"Yesterday, she [teach] me how to draw a cat.",a:["taught"],why:"Past tense of teach: taught."},
+{t:"I am very lucky to have a friend like her.",why:"This line is correct."}
+]},
+{title:"A Rainy Day",intro:"Read Jack's story about a rainy Sunday.",lines:[
+{t:"Last Sunday, it [rain] heavily all day.",a:["rained"],why:"Past tense: 'last Sunday' → rained."},
+{t:"My sister and I could not go to the park.",why:"This line is correct."},
+{t:"We were very [boring] at home.",a:["bored"],why:"How people feel: bored. Something that makes you feel that way is boring."},
+{t:"Then Mum [suggest] that we bake some cookies.",a:["suggested"],why:"Past tense: suggested."},
+{t:"First, we mixed flour, butter and [sugars] in a bowl.",a:["sugar"],why:"'sugar' is uncountable here: no -s."},
+{t:"My sister broke two [egg] into the bowl.",a:["eggs"],why:"'two' + plural noun: two eggs."},
+{t:"We put the cookies in the oven and [wait] for fifteen minutes.",a:["waited"],why:"Keep the same tense as 'put': waited."},
+{t:"Soon the whole kitchen smelt [wonderfully].",a:["wonderful"],why:"After 'smelt' (a sense verb), use an adjective: wonderful."},
+{t:"When Dad came home, he [eat] five cookies!",a:["ate"],why:"Past tense of eat: ate."},
+{t:"It turned out to be a fun day after all.",why:"This line is correct."}
+]},
+{title:"Our School Rules",intro:"Read the notice from the head teacher.",lines:[
+{t:"Dear pupils, please read these rules [careful].",a:["carefully"],why:"Describing how you read (a verb): use the adverb carefully."},
+{t:"All pupils must [wears] their school uniform every day.",a:["wear"],why:"'must' + base verb: wear."},
+{t:"You should arrive at school before eight o'clock.",why:"This line is correct."},
+{t:"Do not [running] in the corridors.",a:["run"],why:"'Do not' + base verb: run."},
+{t:"Please keep [you] classroom clean and tidy.",a:["your"],why:"Showing whose classroom: your."},
+{t:"Mobile phones are not [allow] in lessons.",a:["allowed"],why:"Passive: are not allowed."},
+{t:"If you feel ill, tell [a] adult at once.",a:["an"],why:"'adult' starts with a vowel sound: an adult."},
+{t:"Be kind to each other and help those in need.",why:"This line is correct."},
+{t:"Pupils [which] break the rules will see the head teacher.",a:["who","that"],why:"For people, use 'who' (or 'that'), not 'which'."},
+{t:"Thank you for [help] us keep our school safe.",a:["helping"],why:"After 'for', use the -ing form: helping."}
+]},
+{title:"A Visit to the Museum",intro:"Read Sam's recount of a school trip.",lines:[
+{t:"Last month, our class [visit] the Science Museum.",a:["visited"],why:"Past tense: 'last month' → visited."},
+{t:"We travelled there by coach.",why:"This line is correct."},
+{t:"The museum was much [big] than I expected.",a:["bigger"],why:"Comparing with 'than': bigger."},
+{t:"There [was] many interesting machines on the first floor.",a:["were"],why:"'many machines' is plural: there were."},
+{t:"My favourite part was the space [exibition].",a:["exhibition"],why:"Spelling: exhibition has a silent h."},
+{t:"We learnt that the Moon [go] around the Earth.",a:["goes"],why:"A fact about 'the Moon' (it): goes."},
+{t:"A guide showed us how a rocket [work].",a:["works"],why:"'a rocket' (it) takes the -s form: works."},
+{t:"At the gift shop, I [buyed] a model planet.",a:["bought"],why:"Irregular past tense: buy → bought."},
+{t:"We didn't [had] enough time to see everything.",a:["have"],why:"After 'didn't', use the base verb: have."},
+{t:"I want to go back again with my family.",why:"This line is correct."}
+]},
+{title:"Healthy Habits",intro:"Read the poster about staying healthy.",lines:[
+{t:"It is important to [keeps] healthy.",a:["keep","stay"],why:"'to' + base verb: to keep."},
+{t:"We should eat fruit and [vegetable] every day.",a:["vegetables"],why:"Talking about vegetables in general: plural."},
+{t:"Drinking enough water is good for our health.",why:"This line is correct."},
+{t:"Most children [needs] about ten hours of sleep.",a:["need"],why:"'children' is plural: need."},
+{t:"Playing sport [help] us stay strong.",a:["helps"],why:"'Playing sport' is one activity (it): helps."},
+{t:"You should [washing] your hands before meals.",a:["wash"],why:"'should' + base verb: wash."},
+{t:"Try not to spend too [many] time on screens.",a:["much"],why:"'time' is uncountable: too much time."},
+{t:"Going for a walk is [a] easy way to exercise.",a:["an"],why:"'easy' starts with a vowel sound: an easy way."},
+{t:"My dad and I [goes] cycling every weekend.",a:["go"],why:"'My dad and I' is plural (we): go."},
+{t:"If we look after ourselves, we will feel happy and healthy.",why:"This line is correct."}
 ]}
 ];
 const paper=document.getElementById('paper'),score=document.getElementById('score');
@@ -175,13 +233,16 @@ function check(show){
     m.textContent=good?'Well done! '+l.why:(show?fix+' '+l.why:'Not quite — try again.');
   });
   score.textContent=right+' / '+p.lines.length+(right===p.lines.length?' 🎉':'');
+  if(right===p.lines.length&&!show)document.getElementById('t'+cur).classList.add('done');
 }
 document.getElementById('check').addEventListener('click',()=>check(false));
 document.getElementById('show').addEventListener('click',()=>check(true));
 document.getElementById('reset').addEventListener('click',()=>{state[cur]=P[cur].lines.map(()=>({sel:-1,txt:'',ok:false}));render();});
-document.querySelectorAll('[role=tab]').forEach((t,k)=>t.addEventListener('click',()=>{
-  cur=k;document.querySelectorAll('[role=tab]').forEach((b,n)=>b.setAttribute('aria-selected',n===k));render();window.scrollTo({top:0});
-}));
+const nav=document.querySelector('.tabs');
+P.forEach((p,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='t'+k;
+  b.setAttribute('aria-selected',k===0);b.textContent=k+1;b.title=p.title;nav.appendChild(b);
+  b.addEventListener('click',()=>{cur=k;nav.querySelectorAll('[role=tab]').forEach((x,n)=>x.setAttribute('aria-selected',n===k));render();window.scrollTo({top:0});});
+});
 render();
 }
 </script>
