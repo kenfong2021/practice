@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P5 Proofreading Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, for a 10-year-old working on a phone or tablet
+   IDEA: a ruled exercise book page that the teacher marks in red pen
+   PICTURE: the worksheet itself — tappable words on ruled lines, red-pen ticks and crosses
+   COLOUR and TYPE: paper white, ruled blue, red-pen accent, sunny yellow highlight; Fredoka title, Andika body
+   LAYOUT: modest title, tabs for two passages, the ruled sheet, a sticky check bar */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f8,#0f1720);--paper:light-dark(#fffdf7,#18222d);--ink:light-dark(#1c2733,#e8eef4);--soft:light-dark(#5d6b78,#9eadbb);--rule:light-dark(#c9dcef,#2a3c4f);--margin:light-dark(#f2a7a7,#7a3a3a);--red:light-dark(#d62828,#ff6b6b);--green:light-dark(#1f8a4c,#5fd394);--sel:light-dark(#ffe066,#7a6410);--blue:light-dark(#1d5fa8,#7db4ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,system-ui,sans-serif;overflow-x:clip}
+header{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 8px}
+h1{font:600 clamp(32px,5vw,46px)/1.05 Fredoka,system-ui,sans-serif;margin:0 0 8px;color:var(--blue)}
+.how{margin:0;color:var(--soft);font-size:16px;max-width:66ch}
+.how b{color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:900px;margin:16px auto 0;padding:0 max(4vw,14px)}
+.tabs button{border-radius:12px 12px 0 0;border-bottom:0;background:light-dark(#dfe8f1,#1f2d3b)}
+.tabs button[aria-selected=true]{background:var(--paper);font-weight:700;color:var(--blue)}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sheet{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.paper{background:var(--paper);border-radius:0 14px 14px 14px;box-shadow:0 2px 8px light-dark(#0001,#0005);padding:18px 0 10px;position:relative}
+.paper h2{font:600 24px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 6px;padding-left:64px;padding-right:16px}
+.paper .intro{margin:0 0 8px;padding-left:64px;padding-right:16px;color:var(--soft);font-size:15px}
+.paper::before{content:"";position:absolute;left:48px;top:0;bottom:0;border-left:2px solid var(--margin)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) 210px;gap:8px 14px;align-items:center;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+.num{text-align:center;color:var(--soft);font-weight:700}
+.words{display:flex;flex-wrap:wrap;gap:2px 2px;padding-left:16px;font-size:clamp(17px,2.2vw,19px)}
+.w{border:0;background:none;min-height:36px;padding:2px 4px;border-radius:6px;font-size:inherit;color:var(--ink)}
+.w:hover{background:light-dark(#eef4fb,#22313f)}
+.w.sel{background:var(--sel);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.w.ans{outline:2px dashed var(--red);outline-offset:1px}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--rule);background:light-dark(#fff,#101920);color:var(--ink)}
+.ok{flex:none;width:44px;padding:0;font-size:20px;color:var(--green)}
+.ok[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.mark{grid-column:2/4;padding-left:16px;font-size:15px;display:none}
+.row.right .mark,.row.wrong .mark{display:block}
+.row.right .mark{color:var(--green)}.row.wrong .mark{color:var(--red)}
+.row.right .num::after{content:" ✓";color:var(--green)}
+.row.wrong .num::after{content:" ✗";color:var(--red)}
+.bar{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--rule);margin-top:18px}
+.bar div{max-width:900px;margin:0 auto;padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#check{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+#score{margin-left:auto;font:600 22px/1 Fredoka,system-ui,sans-serif;color:var(--red);white-space:nowrap}
+footer{max-width:900px;margin:0 auto;padding:16px max(4vw,14px) 80px;color:var(--soft);font-size:14px}
+@media(max-width:640px){
+ .paper::before{left:34px}.paper h2,.paper .intro{padding-left:46px}
+ .row{grid-template-columns:34px minmax(0,1fr);padding-right:12px}
+ .words{padding-left:10px}.ctl{grid-column:2;padding-left:10px}.mark{grid-column:2;padding-left:10px}
+ #score{margin-left:0;flex-basis:100%}
+}
+@media(prefers-reduced-motion:no-preference){.row.right,.row.wrong{animation:pop .35s ease}@keyframes pop{from{background:light-dark(#fff6d6,#2c2a17)}to{background:transparent}}}
+</style>
+</head>
+<body>
+<header>
+<h1>Proofreading Practice · P5</h1>
+<p class="how">Most lines have <b>one mistake</b>. <b>Tap the wrong word</b>, then <b>type the correct word</b> in the box. If a line is already correct, tap <b>✓</b>.<br>大部分句子有一個錯處：撳錯嘅字，再喺格仔寫正確答案；如果冇錯，撳 ✓。</p>
+</header>
+
+<nav class="tabs" role="tablist">
+<button type="button" role="tab" id="t0" aria-selected="true">Passage 1</button>
+<button type="button" role="tab" id="t1" aria-selected="false">Passage 2</button>
+<button type="button" role="tab" id="t2" aria-selected="false">Passage 3</button>
+</nav>
+<section class="sheet"><div class="paper" id="paper"></div></section>
+
+<div class="bar"><div>
+<button type="button" id="check">Check answers</button>
+<button type="button" id="show">Show answers</button>
+<button type="button" id="reset">Try again</button>
+<span id="score"></span>
+</div></div>
+<footer>Mistake types: verb tenses, subject–verb agreement, plurals, pronouns, articles, prepositions, comparatives and spelling.</footer>
+
+<script>
+{
+// [word] marks the mistake. a = accepted corrections. Lines with no [ ] are correct.
+const P=[
+{title:"A Trip to the Farm",intro:"Read Tom's diary entry.",lines:[
+{t:"Last Saturday, my class [go] to a farm in the countryside.",a:["went"],why:"Past tense: 'last Saturday' → went."},
+{t:"We left school at eight o'clock and arrived at the farm [on] ten.",a:["at"],why:"Use 'at' for clock times: at ten."},
+{t:"The farmer, Mr Brown, showed us around. He was very friendly.",why:"This line is correct."},
+{t:"First, we saw some [cow] eating grass in a big field.",a:["cows"],why:"'some' + plural noun: some cows."},
+{t:"Mr Brown told us that each cow [give] about twenty litres of milk a day.",a:["gives"],why:"'each cow' is singular: each cow gives."},
+{t:"Then we fed the chickens. They [was] very hungry and noisy.",a:["were"],why:"'They' takes 'were'."},
+{t:"Amy was scared of the goats, but I was not afraid of [they].",a:["them"],why:"After a preposition (of), use the object pronoun: them."},
+{t:"At lunchtime, we had a picnic under [a] old oak tree.",a:["an"],why:"'old' starts with a vowel sound: an old tree."},
+{t:"Later, we picked strawberries. They were [sweet] than the ones in the supermarket.",a:["sweeter"],why:"Comparing two things with 'than': sweeter."},
+{t:"It was the best school trip I [has] ever had!",a:["have"],why:"'I' takes 'have': I have ever had."}
+]},
+{title:"A Letter to Grandma",intro:"Read Mia's letter to her grandma.",lines:[
+{t:"Thank you for the lovely scarf I [recieved] on my birthday.",a:["received"],why:"Spelling: 'i before e, except after c' → received."},
+{t:"Mum [say] that you knitted it yourself.",a:["says"],why:"'Mum' is singular (he/she): says."},
+{t:"I have [wore] it to school every day since last week.",a:["worn"],why:"have + past participle: have worn."},
+{t:"My teacher said it was the most beautiful scarf she had ever seen.",why:"This line is correct."},
+{t:"Next month, our school is going to [held] a sports day.",a:["hold"],why:"'going to' + base verb: going to hold."},
+{t:"I am going to take part [on] the 100-metre race.",a:["in"],why:"take part in something."},
+{t:"I practise running in the park every [mornings].",a:["morning"],why:"'every' + singular noun: every morning."},
+{t:"My brother says I can run [fast] than him now.",a:["faster"],why:"Comparing with 'than': faster."},
+{t:"Will you [came] to watch me?",a:["come"],why:"After 'will', use the base verb: come."},
+{t:"I hope you are keeping well. Lots of love, Mia",why:"This line is correct."}
+]},
+{title:"Our Class Pet",intro:"Read Ben's report about the class hamster.",lines:[
+{t:"Our class has a hamster [call] Peanut.",a:["called"],why:"'a hamster called Peanut' — past participle used as describing word."},
+{t:"He [live] in a big cage next to the window.",a:["lives"],why:"'He' takes the -s form: lives."},
+{t:"Peanut likes eating seeds, nuts and [carrot].",a:["carrots"],why:"Talking about carrots in general: plural."},
+{t:"Every day, two pupils take care of [he].",a:["him"],why:"Object pronoun after a verb: take care of him."},
+{t:"Last week, it was my turn. I cleaned his cage and gave him fresh water.",why:"This line is correct."},
+{t:"Peanut usually sleeps [in] the day and plays at night.",a:["during"],why:"We say 'during the day' (or 'in the daytime')."},
+{t:"One morning, we found that he [escape] from his cage!",a:["had escaped","escaped"],why:"Past tense: he had escaped / escaped."},
+{t:"We looked everywhere for him, but we could not find him.",why:"This line is correct."},
+{t:"Finally, Miss Chan found him hiding [between] the bookshelf.",a:["behind","under","on","in"],why:"'between' needs two things. Use behind / under the bookshelf."},
+{t:"Now we always check that the door of the cage [are] closed.",a:["is"],why:"'the door' is singular: is."}
+]}
+];
+const paper=document.getElementById('paper'),score=document.getElementById('score');
+let cur=0;
+const state=P.map(p=>p.lines.map(()=>({sel:-1,txt:'',ok:false})));
+const clean=s=>s.toLowerCase().replace(/[^a-z0-9'\- ]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parse(l){
+  const toks=[];let err=-1;
+  l.t.split(' ').forEach(w=>{const m=w.match(/^(.*)\[(.+)\](.*)$/);
+    if(m){err=toks.length;toks.push(m[1]+m[2]+m[3]);}else toks.push(w);});
+  return {toks,err};
+}
+function render(){
+  const p=P[cur];
+  paper.innerHTML='<h2>'+esc(p.title)+'</h2><p class="intro">'+esc(p.intro)+'</p>'+p.lines.map((l,i)=>{
+    const {toks}=parse(l),s=state[cur][i];
+    return '<div class="row" id="r'+i+'"><div class="num">'+(i+1)+'</div><div class="words">'+
+      toks.map((w,j)=>'<button type="button" class="w'+(s.sel===j?' sel':'')+'" data-r="'+i+'" data-j="'+j+'">'+esc(w)+'</button>').join('')+
+      '</div><div class="ctl"><input id="in'+i+'" data-r="'+i+'" placeholder="Correction" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(s.txt)+'"'+(s.ok?' disabled':'')+'>'+
+      '<button type="button" class="ok" data-r="'+i+'" aria-pressed="'+s.ok+'" aria-label="No mistake in line '+(i+1)+'">✓</button></div>'+
+      '<div class="mark" id="m'+i+'"></div></div>';
+  }).join('');
+  score.textContent='';
+}
+function clearMarks(i){const r=document.getElementById('r'+i);if(r){r.classList.remove('right','wrong');}}
+paper.addEventListener('click',e=>{
+  const w=e.target.closest('.w'),ok=e.target.closest('.ok');
+  if(w){const i=+w.dataset.r,j=+w.dataset.j,s=state[cur][i];
+    s.sel=s.sel===j?-1:j;s.ok=false;
+    const row=document.getElementById('r'+i);
+    row.querySelectorAll('.w').forEach((b,k)=>b.classList.toggle('sel',k===s.sel));
+    row.querySelector('.ok').setAttribute('aria-pressed','false');row.querySelector('input').disabled=false;
+    clearMarks(i);if(s.sel>=0)row.querySelector('input').focus();}
+  if(ok){const i=+ok.dataset.r,s=state[cur][i];s.ok=!s.ok;
+    const row=document.getElementById('r'+i);
+    if(s.ok){s.sel=-1;s.txt='';row.querySelectorAll('.w').forEach(b=>b.classList.remove('sel'));row.querySelector('input').value='';}
+    ok.setAttribute('aria-pressed',s.ok);row.querySelector('input').disabled=s.ok;clearMarks(i);}
+});
+paper.addEventListener('input',e=>{if(e.target.matches('input')){const i=+e.target.dataset.r;state[cur][i].txt=e.target.value;clearMarks(i);}});
+function check(show){
+  let right=0;const p=P[cur];
+  p.lines.forEach((l,i)=>{
+    const {toks,err}=parse(l),s=state[cur][i],row=document.getElementById('r'+i),m=document.getElementById('m'+i);
+    let good;
+    if(err<0)good=s.ok;
+    else good=s.sel===err&&(l.a||[]).map(clean).includes(clean(s.txt));
+    if(good)right++;
+    row.classList.remove('right','wrong');void row.offsetWidth;
+    row.classList.add(good?'right':'wrong');
+    row.querySelectorAll('.w').forEach((b,k)=>b.classList.toggle('ans',show&&k===err));
+    const fix=err<0?'No mistake.':'"'+toks[err].replace(/[^A-Za-z'\-]/g,'')+'" → '+l.a.join(' / ')+'.';
+    m.textContent=good?'Well done! '+l.why:(show?fix+' '+l.why:'Not quite — try again.');
+  });
+  score.textContent=right+' / '+p.lines.length+(right===p.lines.length?' 🎉':'');
+}
+document.getElementById('check').addEventListener('click',()=>check(false));
+document.getElementById('show').addEventListener('click',()=>check(true));
+document.getElementById('reset').addEventListener('click',()=>{state[cur]=P[cur].lines.map(()=>({sel:-1,txt:'',ok:false}));render();});
+document.querySelectorAll('[role=tab]').forEach((t,k)=>t.addEventListener('click',()=>{
+  cur=k;document.querySelectorAll('[role=tab]').forEach((b,n)=>b.setAttribute('aria-selected',n===k));render();window.scrollTo({top:0});
+}));
+render();
+}
+</script>
+</body>
+</html>
